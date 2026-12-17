@@ -19,11 +19,31 @@ dotenv.config();
 
 const app = express();
 
+const DEFAULT_ALLOWED_ORIGINS = [
+  'https://multisystemsubscription.netlify.app',
+  'http://localhost:5173',
+];
+
+const envOrigins = process.env.CLIENT_URL
+  ? process.env.CLIENT_URL.split(',')
+      .map((u) => u.trim().replace(/\/+$/, ''))
+      .filter(Boolean)
+  : [];
+
+const allowedOrigins = new Set([...DEFAULT_ALLOWED_ORIGINS, ...envOrigins]);
+
 // Security & request parsing middleware
 app.use(helmet());
 app.use(
   cors({
-    origin: process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',').map((u) => u.trim()) : '*',
+    origin: (origin, callback) => {
+      if (!origin) return callback(null, true);
+      const normalized = origin.replace(/\/+$/, '');
+      if (allowedOrigins.has(normalized)) {
+        return callback(null, true);
+      }
+      return callback(new Error(`CORS blocked for origin: ${origin}`));
+    },
     credentials: true,
   })
 );

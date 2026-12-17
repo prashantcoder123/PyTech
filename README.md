@@ -4,6 +4,15 @@ A full-stack **MERN (MongoDB Atlas, Express.js, React.js, Node.js)** multi-user 
 
 ---
 
+## Live Deployment & Links
+
+- **Live Demo (Frontend - Netlify)**: https://multisystemsubscription.netlify.app
+- **Backend API (Render)**: https://pytech-i2lz.onrender.com
+- **Swagger API Documentation**: https://pytech-i2lz.onrender.com/api-docs
+- **GitHub Repository**: https://github.com/prashantcoder123/PyTech
+
+---
+
 ## Test Credentials (after running `npm run seed`)
 
 | Role | Email | Password |
@@ -104,21 +113,13 @@ npm run dev    # Starts Vite app on http://localhost:5173
 
 ---
 
-## Test Credentials (after running `npm run seed`)
-
-| Role | Email | Password |
-| :--- | :--- | :--- |
-| **Admin** | `admin@subtrack.com` | `Admin@123` |
-| **Client** | `client@subtrack.com` | `Client@123` |
-
----
-
 ## REST API Endpoints
 
 - Full request/response examples: [`API_DOCS.md`](./API_DOCS.md)
 - OpenAPI 3.0 JSON spec: [`docs/openapi.json`](./docs/openapi.json)
 - Postman Collection: [`docs/SubTrack.postman_collection.json`](./docs/SubTrack.postman_collection.json)
-- Live Swagger UI: `http://localhost:5000/api-docs`
+- Live Swagger UI (Production): https://pytech-i2lz.onrender.com/api-docs
+- Live Swagger UI (Local): `http://localhost:5000/api-docs`
 
 | Method | Endpoint | Access | Purpose |
 | :--- | :--- | :--- | :--- |
@@ -149,10 +150,10 @@ npm run dev    # Starts Vite app on http://localhost:5173
 1. Push repository to GitHub.
 2. Create a **Web Service** on Render pointing to the `Backend` root directory.
 3. Build command: `npm install` | Start command: `npm start`.
-4. Add environment variables from `Backend/.env.example` (set `CLIENT_URL` to your Vercel URL).
-5. **External Cron (Recommended if using Render free tier)**: Set `ENABLE_IN_PROCESS_CRON=false` and schedule a daily POST request to `https://<your-render-url>/api/jobs/expiry-check` with header `x-cron-secret: <CRON_SECRET>` using [cron-job.org](https://cron-job.org).
+4. Add environment variables from `Backend/.env.example` (set `CLIENT_URL` to `https://multisystemsubscription.netlify.app`).
+5. **External Cron (Recommended if using Render free tier)**: Set `ENABLE_IN_PROCESS_CRON=false` and schedule a daily POST request to `https://pytech-i2lz.onrender.com/api/jobs/expiry-check` with header `x-cron-secret: <CRON_SECRET>` using [cron-job.org](https://cron-job.org).
 
-### Frontend on Vercel
-1. Import the GitHub repository in Vercel and set **Root Directory** to `Frontend`.
-2. Add environment variable `VITE_API_URL=https://<your-render-url>/api`.
-3. Deploy.
+### Frontend on Netlify
+1. Import `prashantcoder123/PyTech` in Netlify with **Base directory** = `Frontend`, **Build command** = `npm run build`, **Publish directory** = `Frontend/dist`.
+2. Add environment variable `VITE_API_URL=https://pytech-i2lz.onrender.com/api` (also configured in `Frontend/.env.production`).
+3. Ensure `Frontend/public/_redirects` contains `/* /index.html 200` for React Router SPA navigation.

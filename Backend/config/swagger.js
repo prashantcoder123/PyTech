@@ -20,6 +20,10 @@ const options = {
         description: 'Current Server',
       },
       {
+        url: 'https://pytech-i2lz.onrender.com',
+        description: 'Production Server (Render)',
+      },
+      {
         url: 'http://localhost:5000',
         description: 'Local Development Server',
       },

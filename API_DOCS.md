@@ -1,7 +1,9 @@
 # SubTrack REST API Documentation
 
+- **Base URL (Production - Render)**: `https://pytech-i2lz.onrender.com`
 - **Base URL (Local)**: `http://localhost:5000`
-- **Interactive Swagger UI**: `/api-docs`
+- **Interactive Swagger UI (Live)**: https://pytech-i2lz.onrender.com/api-docs
+- **Frontend App (Live)**: https://multisystemsubscription.netlify.app
 - **OpenAPI 3.0 Spec (JSON)**: [`docs/openapi.json`](./docs/openapi.json)
 - **Postman Collection**: [`docs/SubTrack.postman_collection.json`](./docs/SubTrack.postman_collection.json)
 
