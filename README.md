@@ -104,6 +104,11 @@ npm run dev    # Starts Vite app on http://localhost:5173
 
 ## REST API Endpoints
 
+- Full request/response examples: [`API_DOCS.md`](./API_DOCS.md)
+- OpenAPI 3.0 JSON spec: [`docs/openapi.json`](./docs/openapi.json)
+- Postman Collection: [`docs/SubTrack.postman_collection.json`](./docs/SubTrack.postman_collection.json)
+- Live Swagger UI: `http://localhost:5000/api-docs`
+
 | Method | Endpoint | Access | Purpose |
 | :--- | :--- | :--- | :--- |
 | `POST` | `/api/auth/register` | Public | Register a client user |
