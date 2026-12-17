@@ -4,6 +4,17 @@ A full-stack **MERN (MongoDB Atlas, Express.js, React.js, Node.js)** multi-user 
 
 ---
 
+## Test Credentials (after running `npm run seed`)
+
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| **Admin** | `admin@subtrack.com` | `Admin@123` |
+| **Client** | `client@subtrack.com` | `Client@123` |
+
+---
+
+
+
 ## Features
 
 ### Client Features
